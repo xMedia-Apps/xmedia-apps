@@ -1123,10 +1123,11 @@ body.page-home-scroll .stage--home {
   right: 0;
   bottom: 0;
   z-index: 80;
-  padding: 1rem;
-  background: rgba(0, 0, 0, 0.92);
+  padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom, 0px));
+  background: rgba(0, 0, 0, 0.94);
   border-top: 1px solid var(--line);
   pointer-events: auto;
+  box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.45);
 }
 
 .consent-inner {
@@ -1134,20 +1135,35 @@ body.page-home-scroll .stage--home {
   margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 0.85rem 1.25rem;
+  gap: 1rem 1.25rem;
+}
+
+.consent-copy {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+
+.consent-title {
+  margin: 0 0 0.35rem;
+  color: #fff;
+  font-family: var(--font-display, inherit);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .consent-inner p {
   margin: 0;
-  flex: 1 1 16rem;
   color: var(--fg-dim);
-  font-size: 0.9rem;
-  line-height: 1.45;
+  font-size: 0.88rem;
+  line-height: 1.5;
 }
 
 .consent-inner a {
+  color: #fff;
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
@@ -1156,6 +1172,59 @@ body.page-home-scroll .stage--home {
   display: flex;
   flex-wrap: wrap;
   gap: 0.55rem;
+  flex: 0 0 auto;
+}
+
+.consent-actions .btn {
+  min-width: 8.5rem;
+  min-height: 2.5rem;
+  font-family: inherit;
+}
+
+.cookie-settings-link {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  opacity: 0.85;
+}
+
+.cookie-settings-link:hover {
+  opacity: 1;
+}
+
+.cookie-settings-fab {
+  position: fixed;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 70;
+  appearance: none;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.85);
+  color: var(--fg-dim);
+  font: inherit;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.45rem 0.7rem;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.cookie-settings-fab:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+body.has-consent-banner .cookie-settings-fab,
+body.has-home-ad .cookie-settings-fab {
+  bottom: 6.5rem;
 }
 
 .ad-home-banner {

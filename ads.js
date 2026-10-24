@@ -1,17 +1,45 @@
 (function () {
   var CLIENT = "ca-pub-9890054230851218";
+  var ADS_SRC =
+    "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" +
+    CLIENT;
   var SLOTS = {
-    home: "1087337998", // Startseite Banner
-    content: "1087337998", // Kontakt / Rechtliches
-    vertical: "4432435060", // Projekte / Studio
+    home: "1087337998",
+    content: "1087337998",
+    vertical: "4432435060",
   };
+  var CONSENT_KEY = "xmedia-consent-ads";
+  var CONSENT_VERSION = "1";
   var DISMISS_KEY = "xmedia-ad-home-dismissed";
+  var adsScriptLoading = false;
+  var adsScriptLoaded = false;
 
-  // Alte eigene Consent-Auswahl entfernen (jetzt Google CMP)
-  try {
-    localStorage.removeItem("xmedia-consent-ads");
-  } catch (e) {
-    /* ignore */
+  function getConsent() {
+    try {
+      var raw = localStorage.getItem(CONSENT_KEY);
+      if (!raw) return null;
+      var data = JSON.parse(raw);
+      if (!data || data.v !== CONSENT_VERSION) return null;
+      if (data.choice !== "granted" && data.choice !== "denied") return null;
+      return data.choice;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function setConsent(choice) {
+    try {
+      localStorage.setItem(
+        CONSENT_KEY,
+        JSON.stringify({
+          v: CONSENT_VERSION,
+          choice: choice,
+          ts: Date.now(),
+        })
+      );
+    } catch (e) {
+      /* ignore */
+    }
   }
 
   function homeDismissed() {
@@ -99,6 +127,14 @@
     );
   }
 
+  function hideAdSlots() {
+    document.body.classList.remove("ads-allowed", "has-home-ad");
+    document.querySelectorAll(".ad-home-banner, .ad-content").forEach(function (el) {
+      el.hidden = true;
+      el.setAttribute("hidden", "");
+    });
+  }
+
   function showAds() {
     document.body.classList.add("ads-allowed");
 
@@ -146,16 +182,147 @@
     });
   }
 
+  function loadAdSense(onReady) {
+    if (adsScriptLoaded || document.querySelector('script[data-xmedia-adsense="1"]')) {
+      adsScriptLoaded = true;
+      if (onReady) onReady();
+      return;
+    }
+    if (adsScriptLoading) {
+      var wait = setInterval(function () {
+        if (adsScriptLoaded) {
+          clearInterval(wait);
+          if (onReady) onReady();
+        }
+      }, 50);
+      return;
+    }
+    adsScriptLoading = true;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = ADS_SRC;
+    s.crossOrigin = "anonymous";
+    s.setAttribute("data-xmedia-adsense", "1");
+    s.onload = function () {
+      adsScriptLoaded = true;
+      adsScriptLoading = false;
+      if (onReady) onReady();
+    };
+    s.onerror = function () {
+      adsScriptLoading = false;
+    };
+    document.head.appendChild(s);
+  }
+
+  function removeBanner() {
+    var el = document.getElementById("consent-banner");
+    if (el) el.remove();
+    document.body.classList.remove("has-consent-banner");
+  }
+
+  function applyChoice(choice) {
+    var hadScript = !!document.querySelector('script[data-xmedia-adsense="1"]');
+    setConsent(choice);
+    removeBanner();
+    ensureSettingsControl();
+
+    if (choice === "granted") {
+      loadAdSense(showAds);
+      return;
+    }
+
+    hideAdSlots();
+    // Nach vorheriger Freigabe: neu laden, damit AdSense-Skripte nicht weiterlaufen.
+    if (hadScript) {
+      location.reload();
+    }
+  }
+
+  function showBanner() {
+    if (document.getElementById("consent-banner")) return;
+    document.body.classList.add("has-consent-banner");
+
+    var banner = document.createElement("div");
+    banner.id = "consent-banner";
+    banner.className = "consent-banner";
+    banner.setAttribute("role", "dialog");
+    banner.setAttribute("aria-modal", "false");
+    banner.setAttribute("aria-labelledby", "consent-title");
+    banner.setAttribute("aria-describedby", "consent-desc");
+    banner.innerHTML =
+      '<div class="consent-inner">' +
+      '<div class="consent-copy">' +
+      '<p id="consent-title" class="consent-title">Cookies &amp; Werbung</p>' +
+      '<p id="consent-desc">' +
+      "Wir verwenden Google AdSense für Werbung. Dafür können Cookies und ähnliche Technologien " +
+      "gesetzt sowie Nutzungsdaten (auch in die USA) verarbeitet werden. Ohne deine Einwilligung " +
+      "laden wir keine Werbe-Skripte. Details in der " +
+      '<a href="/privacy.html#adsense">Datenschutzerklärung</a>.' +
+      "</p>" +
+      "</div>" +
+      '<div class="consent-actions">' +
+      '<button type="button" class="btn" data-consent="deny">Ablehnen</button>' +
+      '<button type="button" class="btn solid" data-consent="allow">Akzeptieren</button>' +
+      "</div>" +
+      "</div>";
+
+    document.body.appendChild(banner);
+
+    banner.querySelector('[data-consent="deny"]').addEventListener("click", function () {
+      applyChoice("denied");
+    });
+    banner.querySelector('[data-consent="allow"]').addEventListener("click", function () {
+      applyChoice("granted");
+    });
+  }
+
+  function openSettings() {
+    removeBanner();
+    showBanner();
+  }
+
+  function ensureSettingsControl() {
+    if (document.querySelector("[data-cookie-settings]")) return;
+
+    var foot = document.querySelector(".footer-links");
+    if (foot) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cookie-settings-link";
+      btn.setAttribute("data-cookie-settings", "1");
+      btn.textContent = "Cookie-Einstellungen";
+      btn.addEventListener("click", openSettings);
+      foot.appendChild(btn);
+      return;
+    }
+
+    var fab = document.createElement("button");
+    fab.type = "button";
+    fab.className = "cookie-settings-fab";
+    fab.setAttribute("data-cookie-settings", "1");
+    fab.setAttribute("aria-label", "Cookie-Einstellungen öffnen");
+    fab.textContent = "Cookies";
+    fab.addEventListener("click", openSettings);
+    document.body.appendChild(fab);
+  }
+
   function init() {
-    var old = document.getElementById("consent-banner");
-    if (old) old.remove();
+    hideAdSlots();
 
     var homeWrap = document.querySelector(".ad-home-banner");
     if (homeWrap) bindHomeClose(homeWrap);
 
-    // Google CMP (Privacy & Messaging) steuert die Einwilligung.
-    // Anzeigen-Slots immer anfordern — ohne Freigabe/Consent bleiben sie unfilled.
-    showAds();
+    var choice = getConsent();
+    if (choice === "granted") {
+      ensureSettingsControl();
+      loadAdSense(showAds);
+      return;
+    }
+    if (choice === "denied") {
+      ensureSettingsControl();
+      return;
+    }
+    showBanner();
   }
 
   if (document.readyState === "loading") {
