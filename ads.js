@@ -261,7 +261,7 @@
       "</p>" +
       "</div>" +
       '<div class="consent-actions">' +
-      '<button type="button" class="btn" data-consent="deny">Ablehnen</button>' +
+      '<button type="button" class="btn solid" data-consent="deny">Ablehnen</button>' +
       '<button type="button" class="btn solid" data-consent="allow">Akzeptieren</button>' +
       "</div>" +
       "</div>";

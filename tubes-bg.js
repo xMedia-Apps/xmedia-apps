@@ -4,7 +4,7 @@
  * https://codepen.io/soju22/pen/qEbdVjK
  * Original demo licence: CC BY-NC-SA 4.0
  */
-import TubesCursor from "https://cdn.jsdelivr.net/npm/threejs-components@0.0.19/build/cursors/tubes1.min.js";
+import TubesCursor from "/assets/vendor/tubes1-0.0.19.min.js";
 
 const canvas = document.getElementById("tubes-bg");
 if (!canvas) {
