@@ -13,41 +13,28 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link href="/assets/fonts/syne.css" rel="stylesheet">
 <link href="/assets/fonts/hanken-grotesk.css?v=2" rel="stylesheet">
-<style>
-body{margin:0;background:#050609}a{color:inherit;text-decoration:none}[hidden]{display:none!important}
-a:focus-visible,button:focus-visible{outline:3px solid #8fb4ff;outline-offset:4px}
-input:focus-visible,textarea:focus-visible{outline:3px solid #2f4cff;outline-offset:2px}
-.b{transition:transform .2s}.b:hover{transform:translateY(-2px)}
-.art{position:relative;flex:1 1 auto}.art input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.art span{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 18px;border-radius:99px;background:#dfe2e9;font-weight:600;white-space:nowrap}
-.art input:checked+span{background:#0a0c12;color:#fff}.art input:focus-visible+span{outline:3px solid #2f4cff;outline-offset:3px}
-button i{display:none;width:20px;height:20px;box-sizing:border-box;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:dreh .9s linear infinite}.laeuft i{display:block}.laeuft{cursor:progress!important}@keyframes dreh{to{transform:rotate(1turn)}}
-@media (max-width:820px){.nl{display:none!important}}@media (prefers-reduced-motion:reduce){.b{transition:none}}
-</style>
-<script src="/assets/neu/kontakt-3.js" defer></script>
 <link href="/assets/neu/marke.css" rel="stylesheet">
+<link href="/assets/neu/seite-1.css" rel="stylesheet">
 <link href="/assets/neu/knopf-1.css" rel="stylesheet">
+<script src="/assets/neu/kontakt-3.js" defer></script>
+<script src="/assets/neu/seite-1.js" defer></script>
 <script src="/assets/neu/knopf-1.js" defer></script>
 </head>
 <body>
-<div style="position:relative;min-height:100vh;min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;background:#050609;color:#fff;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:18px;line-height:1.5;overflow-x:clip;padding:0 clamp(20px,4vw,56px)">
-<header style="position:relative;width:100%;max-width:1328px;margin:0 auto"><nav aria-label="Hauptnavigation" style="display:flex;align-items:center;justify-content:space-between;gap:20px;height:92px"><a class="marke" href="/" style="color:#fff">XMedia</a><div style="display:flex;gap:34px;font-weight:500"><a class="nl" href="/#preis">Angebot</a><a href="/#projekte">Projekte</a><a class="nl" href="/#fragen">Fragen</a></div></nav></header>
-<main style="position:relative;flex:1;width:100%;max-width:1328px;margin:0 auto;display:flex;flex-wrap:wrap;gap:40px clamp(48px,7vw,112px);align-items:flex-start;padding:clamp(28px,5vw,80px) 0 clamp(56px,7vw,104px)">
-<div style="flex:1 1 400px;min-width:0"><h1 style="margin:0;font-family:Syne,sans-serif;font-weight:700;font-size:clamp(42px,5.6vw,82px);line-height:.99;letter-spacing:-.04em;text-wrap:balance">Was dürfen wir für Sie bauen?</h1><p style="margin:26px 0 0;max-width:36ch;font-size:clamp(19px,1.6vw,23px);line-height:1.4;color:#dde1ea">Ein paar Sätze reichen. <span style="white-space:nowrap">Lieber per E-Mail?</span> <a href="mailto:x9x3@pm.me" style="color:#fff;text-decoration:underline;text-underline-offset:4px">x9x3@pm.me</a></p></div>
-<div style="flex:1.1 1 440px;min-width:0;box-sizing:border-box;padding:clamp(22px,3vw,44px);border-radius:28px;background:#f3f4f7;color:#0a0c12">
-<div id="meldung" role="status" tabindex="-1" hidden style="outline:0"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" fill="none" stroke="#2440f5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="28"/><path d="M20 33l8.5 8.5L45 24"/></svg><h2 style="margin:22px 0 10px;font-family:Syne,sans-serif;font-weight:700;font-size:clamp(28px,2.6vw,38px);line-height:1.1;letter-spacing:-.03em;text-wrap:balance"></h2><p style="margin:0;color:#4c515c"></p></div>
-<form id="formular" action="/api/kontakt" method="POST" style="display:grid;gap:22px;margin:0">
+<header class="kopfzeile"><a class="marke" href="/">XMedia</a><nav aria-label="Hauptnavigation"><a class="nl" href="/#preis">Angebot</a><a href="/#projekte">Projekte</a><a class="nl" href="/#fragen">Fragen</a></nav></header>
+<main><div class="innen kontakt"><div><h1>Was dürfen wir für Sie bauen?</h1><p>Ein paar Sätze reichen. <span style="white-space:nowrap">Lieber per E-Mail?</span> <a href="mailto:x9x3@pm.me">x9x3@pm.me</a></p><canvas class="punkte" data-form="blase" aria-hidden="true"></canvas></div><div class="karte">
+<div id="meldung" role="status" tabindex="-1" hidden><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" fill="none" stroke="#8fb4ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="28"/><path pathLength="1" d="M20 33l8.5 8.5L45 24"/></svg><h2></h2><p></p></div>
+<form id="formular" action="/api/kontakt" method="POST">
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-<fieldset style="margin:0;padding:0;border:0;min-width:0"><legend style="padding:0;margin-bottom:10px;font-weight:600">Worum geht es?</legend><div style="display:flex;flex-wrap:wrap;gap:8px"><label class="art"><input type="radio" name="projekt" value="Website" data-art="website" checked><span>Website</span></label><label class="art"><input type="radio" name="projekt" value="App" data-art="app"><span>App</span></label><label class="art"><input type="radio" name="projekt" value="Hilfe zu einer App" data-art="hilfe"><span>Hilfe zu einer App</span></label></div></fieldset>
-<label style="font-weight:600">Name<input type="text" name="name" required autocomplete="name" style="display:block;box-sizing:border-box;width:100%;margin-top:8px;padding:16px 18px;border:1px solid #868b98;border-radius:14px;background:#fff;color:#0a0c12;font:400 18px 'Hanken Grotesk',system-ui,sans-serif"></label>
-<label style="font-weight:600">E-Mail<input type="email" name="email" required autocomplete="email" style="display:block;box-sizing:border-box;width:100%;margin-top:8px;padding:16px 18px;border:1px solid #868b98;border-radius:14px;background:#fff;color:#0a0c12;font:400 18px 'Hanken Grotesk',system-ui,sans-serif"></label>
-<label style="font-weight:600">Nachricht<textarea name="message" required rows="5" style="display:block;box-sizing:border-box;width:100%;margin-top:8px;padding:16px 18px;border:1px solid #868b98;border-radius:14px;background:#fff;color:#0a0c12;font:400 18px 'Hanken Grotesk',system-ui,sans-serif;resize:vertical"></textarea></label>
-<p id="fehler" role="alert" tabindex="-1" hidden style="margin:0;padding:16px 18px;border-radius:14px;background:#ffe1dc;color:#7a1408;outline:0"><span></span> <a href="mailto:x9x3@pm.me" style="font-weight:600;text-decoration:underline;text-underline-offset:3px">Per E-Mail senden</a></p>
-<button class="b zu-dunkel" type="submit" style="justify-self:start;display:inline-flex;align-items:center;gap:12px;min-height:58px;padding:0 34px;border:0;border-radius:99px;background:#2f4cff;color:#fff;font:600 18px 'Hanken Grotesk',system-ui,sans-serif;cursor:pointer">Nachricht senden</button>
-<p style="margin:0;font-size:16px;color:#4c515c">Ihre Angaben gehen per E-Mail an uns. Mehr dazu im <a href="/privacy.html#kontaktformular" style="text-decoration:underline;text-underline-offset:3px">Datenschutz</a>.</p>
-</form></div>
-</main>
-<footer style="position:relative;width:100%;max-width:1328px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 28px;padding:24px 0 32px;border-top:1px solid #333845;font-size:16px"><a href="/" style="flex:1 1 auto">XMedia Apps</a><a href="/impressum.html">Impressum</a><a href="/privacy.html">Datenschutz</a><a href="/terms.html">AGB</a></footer>
-</div>
+<fieldset><legend>Worum geht es?</legend><div class="arten"><label class="art"><input type="radio" name="projekt" value="Website" data-art="website" checked><span>Website</span></label><label class="art"><input type="radio" name="projekt" value="App" data-art="app"><span>App</span></label><label class="art"><input type="radio" name="projekt" value="Hilfe zu einer App" data-art="hilfe"><span>Hilfe zu einer App</span></label></div></fieldset>
+<label>Name<input type="text" name="name" required autocomplete="name"></label>
+<label>E-Mail<input type="email" name="email" required autocomplete="email"></label>
+<label>Nachricht<textarea name="message" required rows="5"></textarea></label>
+<p id="fehler" role="alert" tabindex="-1" hidden><span></span> <a href="mailto:x9x3@pm.me">Per E-Mail senden</a></p>
+<button class="b zu-hell" type="submit">Nachricht senden</button>
+<p>Ihre Angaben gehen per E-Mail an uns. Mehr dazu im <a href="/privacy.html#kontaktformular">Datenschutz</a>.</p>
+</form>
+</div></div></main>
+<footer class="fuss"><a href="/">XMedia Apps</a><div class="footer-links"><a href="/impressum.html">Impressum</a><a href="/privacy.html">Datenschutz</a><a href="/terms.html">AGB</a></div></footer>
 </body>
 </html>

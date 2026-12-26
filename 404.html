@@ -7,19 +7,16 @@
 <title>Seite nicht gefunden | XMedia Apps</title>
 <link rel="icon" href="/favicon.png" type="image/png">
 <link href="/assets/fonts/syne.css" rel="stylesheet">
-<style>
-body{margin:0;min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,6vw,96px);background:#050609;color:#fff;font:19px/1.5 system-ui,sans-serif}
-h1{margin:0;font:700 clamp(38px,6vw,84px)/1 Syne,sans-serif;letter-spacing:-.04em}p{margin:22px 0 32px;color:#dde1ea}
-.knopf{align-self:flex-start;display:inline-flex;align-items:center;min-height:58px;padding:0 30px;border-radius:99px;background:#2f4cff;color:#fff;font-weight:600;text-decoration:none}
-.marke{position:absolute;left:clamp(20px,4vw,56px);top:24px;color:#fff}
-a:focus-visible{outline:3px solid #8fb4ff;outline-offset:4px}
-</style>
+<link href="/assets/fonts/hanken-grotesk.css?v=2" rel="stylesheet">
 <link href="/assets/neu/marke.css" rel="stylesheet">
+<link href="/assets/neu/seite-1.css" rel="stylesheet">
+<link href="/assets/neu/knopf-1.css" rel="stylesheet">
+<script src="/assets/neu/seite-1.js" defer></script>
+<script src="/assets/neu/knopf-1.js" defer></script>
 </head>
 <body>
-<a class="marke" href="/">XMedia</a>
-<h1>Diese Seite gibt es nicht.</h1>
-<p>Vielleicht hat sich die Adresse geändert.</p>
-<a class="knopf" href="/">Zur Startseite</a>
+<header class="kopfzeile"><a class="marke" href="/">XMedia</a><nav aria-label="Hauptnavigation"><a class="nl" href="/#preis">Angebot</a><a class="nl" href="/#projekte">Projekte</a><a class="nl" href="/#fragen">Fragen</a><a class="b weiss zu-blau" href="/kontakt.html">Anfragen</a></nav></header>
+<main><section class="start"><div class="innen"><div><h1 style="--gross:clamp(40px,5vw,76px)">Diese Seite gibt es nicht.</h1><p>Vielleicht hat sich die Adresse geändert.</p><div class="reihe"><a class="b zu-hell" href="/">Zur Startseite</a></div></div><div class="punktehero"><canvas class="punkte" data-form="404" aria-hidden="true"></canvas></div></div></section></main>
+<footer class="fuss"><a href="/">XMedia Apps</a><div class="footer-links"><a href="/impressum.html">Impressum</a><a href="/privacy.html">Datenschutz</a><a href="/terms.html">AGB</a></div></footer>
 </body>
 </html>
