@@ -24,7 +24,7 @@ input:focus-visible,textarea:focus-visible{outline:3px solid #2f4cff;outline-off
 button i{display:none;width:20px;height:20px;box-sizing:border-box;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:dreh .9s linear infinite}.laeuft i{display:block}.laeuft{cursor:progress!important}@keyframes dreh{to{transform:rotate(1turn)}}
 @media (max-width:820px){.nl{display:none!important}}@media (prefers-reduced-motion:reduce){.b{transition:none}}
 </style>
-<script src="/assets/neu/kontakt-2.js" defer></script>
+<script src="/assets/neu/kontakt-3.js" defer></script>
 <link href="/assets/neu/marke.css" rel="stylesheet">
 </head>
 <body>
@@ -34,11 +34,7 @@ button i{display:none;width:20px;height:20px;box-sizing:border-box;border:3px so
 <div style="flex:1 1 400px;min-width:0"><h1 style="margin:0;font-family:Syne,sans-serif;font-weight:700;font-size:clamp(42px,5.6vw,82px);line-height:.99;letter-spacing:-.04em;text-wrap:balance">Was dürfen wir für Sie bauen?</h1><p style="margin:26px 0 0;max-width:36ch;font-size:clamp(19px,1.6vw,23px);line-height:1.4;color:#dde1ea">Ein paar Sätze reichen. <span style="white-space:nowrap">Lieber per E-Mail?</span> <a href="mailto:x9x3@pm.me" style="color:#fff;text-decoration:underline;text-underline-offset:4px">x9x3@pm.me</a></p></div>
 <div style="flex:1.1 1 440px;min-width:0;box-sizing:border-box;padding:clamp(22px,3vw,44px);border-radius:28px;background:#f3f4f7;color:#0a0c12">
 <div id="meldung" role="status" tabindex="-1" hidden style="outline:0"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" fill="none" stroke="#2440f5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="28"/><path d="M20 33l8.5 8.5L45 24"/></svg><h2 style="margin:22px 0 10px;font-family:Syne,sans-serif;font-weight:700;font-size:clamp(28px,2.6vw,38px);line-height:1.1;letter-spacing:-.03em;text-wrap:balance"></h2><p style="margin:0;color:#4c515c"></p></div>
-<form id="formular" action="https://formsubmit.co/x9x3@pm.me" method="POST" style="display:grid;gap:22px;margin:0">
-<input type="hidden" name="_subject" value="Kontaktanfrage XMedia Apps">
-<input type="hidden" name="_captcha" value="false">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_next" value="https://xmedia-apps.com/kontakt.html?sent=1">
+<form id="formular" action="/api/kontakt" method="POST" style="display:grid;gap:22px;margin:0">
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <fieldset style="margin:0;padding:0;border:0;min-width:0"><legend style="padding:0;margin-bottom:10px;font-weight:600">Worum geht es?</legend><div style="display:flex;flex-wrap:wrap;gap:8px"><label class="art"><input type="radio" name="projekt" value="Website" data-art="website" checked><span>Website</span></label><label class="art"><input type="radio" name="projekt" value="App" data-art="app"><span>App</span></label><label class="art"><input type="radio" name="projekt" value="Hilfe zu einer App" data-art="hilfe"><span>Hilfe zu einer App</span></label></div></fieldset>
 <label style="font-weight:600">Name<input type="text" name="name" required autocomplete="name" style="display:block;box-sizing:border-box;width:100%;margin-top:8px;padding:16px 18px;border:1px solid #868b98;border-radius:14px;background:#fff;color:#0a0c12;font:400 18px 'Hanken Grotesk',system-ui,sans-serif"></label>
