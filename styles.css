@@ -1523,6 +1523,18 @@ body.page-home.has-home-ad .stage {
   background: rgba(255, 255, 255, 0.04);
 }
 
+.project-shots--grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  max-width: 34rem;
+  overflow: visible;
+}
+
+.project-shots--grid img {
+  width: 100%;
+}
+
 .project-shots--wide {
   overflow: hidden;
 }
