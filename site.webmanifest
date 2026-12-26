@@ -1,0 +1,22 @@
+{
+  "name": "XMedia Apps",
+  "short_name": "XMedia",
+  "description": "Website oder Android-App zum Fixpreis von 799 €: eigenes Design, perfekt am Handy. Sie sehen den Entwurf, geben ihn frei und wir bringen alles online.",
+  "lang": "de",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#050609",
+  "theme_color": "#050609",
+  "icons": [
+    {
+      "src": "/assets/neu/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/neu/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

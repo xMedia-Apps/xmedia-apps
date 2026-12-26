@@ -8,7 +8,7 @@
       document.getElementById('liste-website').hidden = art !== 'website';
       document.getElementById('liste-app').hidden = art !== 'app';
       cta.textContent = (art === 'app' ? 'App' : 'Website') + ' für 799\u00a0€ anfragen';
-      cta.href = '/kontakt.html?art=' + art;
+      cta.href = '/kontakt?art=' + art;
     });
   });
 })();
