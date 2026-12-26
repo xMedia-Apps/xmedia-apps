@@ -1,0 +1,24 @@
+/* Scroll-Animationen der Startseite. Aktiv nur mit der Klasse "bewegt", die scroll-1.js setzt. */
+.bewegt #angebot.fest{padding-top:0!important;padding-bottom:0!important;height:calc(100vh + 1100px)}
+.bewegt #angebot.fest>.inhalt{position:sticky;top:0;min-height:100vh;align-items:center;align-content:center}
+.bewegt #angebot ul{border-bottom:0!important}.bewegt #angebot li:last-child{border-bottom:1px solid rgba(255,255,255,.34)}
+@media (max-height:860px){#angebot.fest h2{margin-top:min(36px,2.6vh)!important;font-size:min(4.2vw,7.4vh)!important}#angebot.fest .zahl{margin-top:2.6vh!important;font-size:min(17vw,29vh)!important}#angebot.fest .zahl~p{margin-top:1.6vh!important;font-size:16px!important;max-width:52ch!important}#angebot.fest #cta{margin-top:2.6vh!important;min-height:52px!important}#angebot.fest li{padding:min(18px,1.7vh) 0!important}}
+.bewegt #angebot path{stroke-dasharray:1}
+#preis{position:absolute;top:0;left:0}
+.punkte-bild{display:none}
+.bewegt #ablauf{padding:0!important;height:440vh;margin-top:clamp(40px,5vw,80px)}
+.bewegt #ablauf .inhalt{position:sticky;top:0;height:100vh;height:100svh;max-width:none!important;overflow:hidden}
+.bewegt #ablauf .punkte-bild{display:block;position:absolute;inset:0;width:100%;height:100%}
+.bewegt #ablauf h2{position:absolute;z-index:1;top:clamp(28px,8vh,84px);left:max(clamp(20px,4vw,56px),calc(50% - 664px))}
+.bewegt #ablauf ol{position:absolute;z-index:1;display:grid!important;margin:0!important;left:max(clamp(20px,4vw,56px),calc(50% - 664px));top:0;bottom:0;width:min(440px,36vw);align-content:center}
+.bewegt #ablauf li{grid-area:1/1;align-self:center}.bewegt #ablauf li svg{display:none}
+.bewegt #ablauf li h3{margin:0 0 16px!important;font:700 clamp(32px,4.2vw,62px)/1.04 Syne,sans-serif!important;letter-spacing:-.04em}
+.bewegt #ablauf li p{font-size:clamp(18px,1.5vw,22px)}
+@media (max-width:760px){.bewegt #ablauf{height:380vh}.bewegt #ablauf ol{top:auto;bottom:clamp(24px,6vh,60px);right:20px;width:auto;height:170px;align-content:start}.bewegt #ablauf li{align-self:start}}
+/* Übrige Abschnitte: dezent einblenden, sobald sie ins Bild kommen */
+@media screen{
+.bewegt .auf{opacity:0;translate:0 44px;transition:opacity .8s ease var(--v,0s),translate .9s cubic-bezier(.2,.8,.2,1) var(--v,0s),transform .2s}
+.bewegt .auf.da{opacity:1;translate:none}
+.bewegt .t.auf:not(.da) img{transform:scale(1.14)}.bewegt .t img{transition-duration:1.2s}
+.bewegt .riese{translate:0 70%;transition:translate 1.2s cubic-bezier(.2,.8,.2,1)}.bewegt .riese.da{translate:none}
+}

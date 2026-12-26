@@ -1,0 +1,10 @@
+/* Knöpfe: Beim Drüberfahren füllt sich der Knopf vom Mauszeiger aus, beim Klicken gibt er nach und zeigt eine Welle. */
+.b{position:relative;isolation:isolate;overflow:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),color .25s,border-color .25s,box-shadow .25s!important}
+.b::before{content:"";position:absolute;z-index:-1;left:var(--x,50%);top:var(--y,50%);width:0;aspect-ratio:1;border-radius:50%;background:var(--f,#fff);translate:-50% -50%;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.b.zu-hell{--f:#fff;--t:#0a0c12}.b.zu-dunkel{--f:#0a0c12;--t:#fff}.b.zu-blau{--f:#2f4cff;--t:#fff}
+.b .welle{position:absolute;z-index:-1;width:20px;height:20px;margin:-10px;border-radius:50%;background:#8fb4ff;pointer-events:none}
+@media (hover:hover){.b:hover:not(.laeuft){transform:translateY(-3px);color:var(--t)!important;box-shadow:0 12px 28px rgba(0,0,0,.28)}.b:hover:not(.laeuft)::before{width:calc(200% + 80px)}}
+.b:active:not(.laeuft){transform:scale(.95)!important;box-shadow:none!important;transition-duration:.08s!important}
+.wahl{transition:background .3s,color .3s,transform .2s}.wahl:active{transform:scale(.94)}
+@media (hover:hover){.wahl[aria-pressed=false]:hover{background:rgba(255,255,255,.16)}}
+@media (prefers-reduced-motion:reduce){.b,.b::before,.wahl{transition:none!important}.b:hover,.b:active,.wahl:active{transform:none!important}}
