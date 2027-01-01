@@ -7,8 +7,8 @@
   var ruhig = matchMedia('(prefers-reduced-motion:reduce)').matches, wurzel = document.documentElement, W, H, mobil, u, R;
   wurzel.classList.add(ruhig ? 'ruhig' : 'bewegt');
 
-  // Bild, Projekt (0 Stop It, 1 Bauchgefühl, 2 Time It, 3 Don’t Overfill It, 4 Rocket Fever, 5 GlobalFacts), Hauptbild. Vier Spalten, fünf Zeilen.
-  var G = [['sos', 0], ['bg-baby', 1], ['ti-shop', 2], ['do-blind', 3], ['baum', 0, 1], ['ti-treffer', 2, 1], ['gseite', 5, 1], ['bg-start', 1, 1], ['ti-duell', 2], ['rf-boost', 4, 1], ['bg-wehen', 1], ['globe', 5], ['do-treffer', 3, 1], ['rf-hangar', 4], ['do-overfill', 3], ['kalender', 0], ['globe', 5], ['rf-boss', 4], ['ti-dunkel', 2], ['rf-station', 4]];
+  // Bild, Projekt (0 Rocket Fever, 1 Stop It, 2 Bauchgefühl, 3 Time It, 4 Don’t Overfill It, 5 GlobalFacts), Hauptbild. Vier Spalten, fünf Zeilen.
+  var G = [['sos', 1], ['bg-baby', 2], ['ti-shop', 3], ['do-blind', 4], ['rf-boost', 0, 1], ['ti-treffer', 3, 1], ['gseite', 5, 1], ['bg-start', 2, 1], ['ti-duell', 3], ['baum', 1, 1], ['bg-wehen', 2], ['globe', 5], ['do-treffer', 4, 1], ['rf-hangar', 0], ['do-overfill', 4], ['kalender', 1], ['globe', 5], ['rf-boss', 0], ['ti-dunkel', 3], ['rf-station', 0]];
   var BREITE = {sos: 360, 'bg-start': 780, 'bg-baby': 780, 'ti-treffer': 780, 'ti-shop': 780, baum: 360, gseite: 1700, 'ti-duell': 780, kalender: 360, 'bg-wehen': 780, globe: 1130, 'do-treffer': 780, 'do-blind': 780, 'do-overfill': 780, 'ti-dunkel': 780, 'rf-boost': 780, 'rf-boss': 780, 'rf-hangar': 780, 'rf-station': 780}; // Bildbreiten, Handys laden die kleinen Fassungen (-k)
   var welt = $('#welt'); welt.innerHTML = G.map(function (g) { var q = g[0] === 'gseite';
     return '<img srcset="/assets/neu/' + g[0] + '-k.webp ' + (q ? 760 : 480) + 'w, /assets/neu/' + g[0] + '.webp?v=2 ' + BREITE[g[0]] + 'w" sizes="(max-width:820px) ' + (q ? 60 : 34) + 'vw, ' + (q ? 900 : 440) + 'px" src="/assets/neu/' + g[0] + '.webp?v=2" alt="" decoding="async">'; }).join('');
